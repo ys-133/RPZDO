@@ -1,0 +1,19 @@
+#!/bin/bash
+
+# Поріг вільного місця (у відсотках використання). 
+# Якщо використано > 90%, значить вільного < 10%.
+THRESHOLD=90
+
+# Отримуємо відсоток використання кореневого розділу "/"
+# df / -> виводить інфо про диск
+# grep / -> залишає рядок з даними (ігнорує заголовок)
+# awk '{ print $5 }' -> бере 5-ту колонку (Use%)
+# sed 's/%//g' -> видаляє знак "%", щоб отримати чисте число
+CURRENT_USAGE=$(df / | grep / | awk '{ print $5 }' | sed 's/%//g')
+
+# Перевірка умови
+if [ "$CURRENT_USAGE" -gt "$THRESHOLD" ]; then
+    echo "Warning: Low disk space! Usage is at ${CURRENT_USAGE}%."
+else
+    echo "Disk space is normal. Usage is at ${CURRENT_USAGE}%."
+fi

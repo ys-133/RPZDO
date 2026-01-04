@@ -1,0 +1,22 @@
+#!/bin/bash
+
+# Перевіряємо, чи передані аргументи
+if [ -z "$1" ] || [ -z "$2" ]; then
+    echo "Usage: $0 <directory_path> <file_extension>"
+    exit 1
+fi
+
+TARGET_DIR=$1
+EXT=$2
+
+# Перевіряємо, чи існує директорія
+if [ ! -d "$TARGET_DIR" ]; then
+    echo "Error: Directory '$TARGET_DIR' does not exist."
+    exit 1
+fi
+
+# Знаходимо файли та рахуємо їх кількість
+# -maxdepth 1 гарантує, що ми не шукаємо у підпапках (якщо це потрібно, приберіть цей параметр)
+FILE_COUNT=$(find "$TARGET_DIR" -maxdepth 1 -type f -name "*.$EXT" | wc -l)
+
+echo "Directory $TARGET_DIR has $FILE_COUNT files with extension .$EXT."

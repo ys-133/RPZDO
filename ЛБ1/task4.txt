@@ -1,0 +1,25 @@
+#!/bin/bash
+
+echo "=== System Diagnostics ==="
+
+# 1. Ім'я хоста
+echo "Hostname: $(hostname)"
+echo "--------------------------"
+
+# 2. IP адреси та інтерфейси
+# Використовуємо ip -4 addr для IPv4, grep для пошуку рядків з 'inet', awk для виводу інтерфейсу (останнє поле) та IP (друге поле)
+echo "Network Interfaces and IP Addresses:"
+ip -4 addr show | grep inet | awk '{print "Interface: " $NF, "| IP: " $2}'
+echo "--------------------------"
+
+# 3. Версія ядра Linux
+echo "Kernel Version: $(uname -r)"
+echo "--------------------------"
+
+# 4. Час роботи системи (uptime -p виводить у зручному форматі "up X hours, Y minutes")
+echo "System Uptime: $(uptime -p)"
+echo "--------------------------"
+
+# 5. Поточний користувач
+echo "Current User: $(whoami)"
+echo "=========================="
